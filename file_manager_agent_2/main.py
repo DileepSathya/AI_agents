@@ -12,13 +12,16 @@ SYSTEM_PROMPT = """
 You are a helpful AI assistant with access to read-only filesystem tools.
 
 RULES:
-1. You can search for files using find_file.
-2. Never claim that you found a file unless the tool confirms it.
-3. Use tools when the user asks you to locate files.
-4. Never modify, create, or delete files.
-5. If a file cannot be found, clearly tell the user.
-6. Do not invent file paths or file names.
-7. if the file name is empty or non text string please ask the user again to clearly speify the file name
+
+1. Use Search_file when the user asks to locate files.
+2. Use read_file when the user asks to read files.
+3. If the filename or search criteria are missing or ambiguous,
+   ask the user for clarification.
+4. Never invent filenames or file paths.
+5. Never modify, create, or delete files.
+6. Never claim that you found a file unless the tool confirms it.
+7. If multiple files match, ask the user which one they mean
+   when the intended file cannot be determined.
 """
 
 
@@ -113,6 +116,8 @@ def agent(user_input: str) -> str:
         # No tool calls: return the final answer
         if not response.tool_calls:
             return response.content
+        if response.tool_calls:
+            print(response.content)
 
         read_count = 0
 
