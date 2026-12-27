@@ -2,8 +2,19 @@ import os
 
 def file_reader(file_path: str) -> str:
 
+    file_name = os.path.basename(file_path)
+    extension = os.path.splitext(file_name)[1]
+
+    not_allowed_file = [
+        ".env",
+        ".pyc"
+    ]
+
     if not os.path.isfile(file_path):
         return "File invalid or not found"
+
+    if file_name == ".env" or extension.lower() in not_allowed_file:
+        return "File access denied"
 
     fd = os.open(file_path, os.O_RDONLY)
 
@@ -18,7 +29,7 @@ def file_reader(file_path: str) -> str:
 
             chunks.append(read_bytes)
 
-        content = b"".join(chunks)   # b helps to combine bytes using onlu "".join(chunks) combine strings
+        content = b"".join(chunks)
 
         return content.decode("utf-8")
 
@@ -33,6 +44,6 @@ def file_reader(file_path: str) -> str:
 
 
 if __name__ == "__main__":
-    path = r"D:\AI_play\file_manager_agent_2\read_only_tools\file_reader.py"
+    path = r"D:\AI_play\file_manager_agent_2\read_only_tools\__pycache__\file_reader.cpython-312.pyc"
 
     print(file_reader(path))

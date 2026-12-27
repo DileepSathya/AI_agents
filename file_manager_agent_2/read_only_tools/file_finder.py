@@ -1,9 +1,12 @@
 import os
 
-def read_file(
+def find_file(
         file_name: str,
         search_path: str="."
 )-> list[str]:
+    if file_name == "":
+        return "file name is empty"
+
     result = []
     file_name = file_name.lower()
     if not os.path.isdir(search_path):
@@ -19,4 +22,4 @@ def read_file(
 
 
 if __name__=="__main__":
-    read_file("file_reader", r"D:\AI_play")
+    print(find_file("", r"D:\AI_play"))

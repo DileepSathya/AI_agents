@@ -3,7 +3,8 @@ import os
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage,HumanMessage,ToolMessage,message_to_dict
-from read_only_tools.file_finder import read_file
+from read_only_tools.file_finder import find_file
+from read_only_tools.file_reader import file_reader
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -16,7 +17,8 @@ RULES:
 3. Use tools when the user asks you to locate files.
 4. Never modify, create, or delete files.
 5. If a file cannot be found, clearly tell the user.
-6. Do not invent file paths.
+6. Do not invent file paths or file names.
+7. if the file name is empty or non text string please ask the user again to clearly speify the file name
 """
 
 
@@ -37,7 +39,7 @@ llm = ChatOpenAI(
 def Search_file(
     filename:str,
     searchpath:str ="."
-    )-> list[str]:
+    )-> str:
     """
         Search for files by full or partial filename.
     
@@ -47,11 +49,13 @@ def Search_file(
             search_path: Directory to search. Defaults to the project directory.
     
         This is a read-only tool.
+        Constraints :
+            if the file name is empty or non text string please ask the user again to clearly speify the file name
     """
     if not searchpath:
           searchpath=BASE_DIR
 
-    results = read_file(
+    results = find_file(
          file_name=filename,
          search_path=searchpath
     )
@@ -60,7 +64,28 @@ def Search_file(
      
     return "\n".join(results)
 
-tools = [Search_file]
+@tool
+def read_file(filepath: str) ->str:
+    """
+        read the file contents and return what are contents of the file.
+        describe the type of file, contents of the file.
+         
+            Args:
+                filename: Full file path.
+
+        This is a read-only tool.
+        """
+
+    results = file_reader(
+         file_path=filepath
+    )
+
+    if not results:
+        return "file contents are empty."
+
+    return results
+
+tools = [Search_file,read_file]
 
 llm_with_tools = llm.bind_tools(tools)
 
@@ -72,39 +97,70 @@ tool_map = {
 conversation_history =[
       SystemMessage(SYSTEM_PROMPT)
 ]
+def agent(user_input: str) -> str:
 
-def agent(user_input: str)->str:
     conversation_history.append(HumanMessage(user_input))
 
-    Max_iter = 5
+    MAX_ITER = 5
+    MAX_READ_CALLS = 2
 
-    for _ in range(Max_iter):
+    for _ in range(MAX_ITER):
+
         response = llm_with_tools.invoke(conversation_history)
+
         conversation_history.append(response)
 
+        # No tool calls: return the final answer
         if not response.tool_calls:
-                  return response.content
+            return response.content
+
+        read_count = 0
 
         for tool_call in response.tool_calls:
-            tool_name = tool_call['name']
-            tool_args = tool_call['args']
-            tool_id = tool_call['id']
+
+            tool_name = tool_call["name"]
+            tool_args = tool_call["args"]
+            tool_id = tool_call["id"]
 
             if tool_name not in tool_map:
-                return "Invalid tool call"
-            else:
-                try:
-                         result = tool_map[tool_name].invoke(tool_args)
-                except Exception as e:
-                        result = f"Tool execution error: {str(e)}"
-            conversation_history.append(
-                  ToolMessage(
-                        content = str(result),
-                        tool_call_id=tool_id
-                  )
-            )
-    return "Max iteration limit reached"
 
+                result = "Error: Unknown tool."
+
+            elif tool_name == "read_file":
+
+                if read_count >= MAX_READ_CALLS:
+
+                    result = (
+                        "Error: Maximum file reading limit reached. "
+                        "You can read only 2 files per response."
+                    )
+
+                else:
+                    read_count += 1
+
+                    try:
+                        result = tool_map[tool_name].invoke(tool_args)
+
+                    except Exception as e:
+                        result = f"Tool execution error: {str(e)}"
+
+            else:
+
+                try:
+                    result = tool_map[tool_name].invoke(tool_args)
+
+                except Exception as e:
+                    result = f"Tool execution error: {str(e)}"
+
+            # Return the tool result to the LLM
+            conversation_history.append(
+                ToolMessage(
+                    content=str(result),
+                    tool_call_id=tool_id
+                )
+            )
+
+    return "Maximum iteration limit reached."
 
 def save_json(conversation_history):
 

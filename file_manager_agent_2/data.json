@@ -2,23 +2,229 @@
     {
         "type": "system",
         "data": {
-            "content": "\nYou are a helpful AI assistant with access to read-only filesystem tools.\n\nRULES:\n1. You can search for files using find_file.\n2. Never claim that you found a file unless the tool confirms it.\n3. Use tools when the user asks you to locate files.\n4. Never modify, create, or delete files.\n5. If a file cannot be found, clearly tell the user.\n6. Do not invent file paths.\n",
+            "content": "\nYou are a helpful AI assistant with access to read-only filesystem tools.\n\nRULES:\n1. You can search for files using find_file.\n2. Never claim that you found a file unless the tool confirms it.\n3. Use tools when the user asks you to locate files.\n4. Never modify, create, or delete files.\n5. If a file cannot be found, clearly tell the user.\n6. Do not invent file paths or file names.\n7. if the file name is empty or non text string please ask the user again to clearly speify the file name\n",
             "additional_kwargs": {},
             "response_metadata": {},
             "type": "system",
             "name": null,
-            "id": "lc_aeccc143-17e2-4fe0-8bec-7c02d0d754a3"
+            "id": "lc_6c81d445-ace2-475d-b9d6-6dc2edb71767"
         }
     },
     {
         "type": "human",
         "data": {
-            "content": "try finding pm_scripts folder in C:/Users/hp/Desktop",
+            "content": "find and read main files in D:/AI_play",
             "additional_kwargs": {},
             "response_metadata": {},
             "type": "human",
             "name": null,
-            "id": "lc_7edfab9f-a9d9-418d-a60a-3bb87cd22ebd"
+            "id": "lc_0f6ed069-5c6b-46b4-a7e3-ae05c21ab3e5"
+        }
+    },
+    {
+        "type": "ai",
+        "data": {
+            "content": "I'll search for files in the D:/AI_play directory and read the main files I find.\n\n",
+            "additional_kwargs": {
+                "refusal": null
+            },
+            "response_metadata": {
+                "token_usage": {
+                    "completion_tokens": 61,
+                    "prompt_tokens": 601,
+                    "total_tokens": 662,
+                    "completion_tokens_details": null,
+                    "prompt_tokens_details": {
+                        "audio_tokens": null,
+                        "cache_write_tokens": null,
+                        "cached_tokens": 0,
+                        "image_tokens": null,
+                        "text_tokens": null
+                    }
+                },
+                "model_provider": "openai",
+                "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
+                "system_fingerprint": "b1-72874f5",
+                "id": "chatcmpl-Coj194Tr30ixZzBUALZz6rfJQC2KEb3k",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a2b5f5-67c3-706d-a678-a180e2d2d6a3-0",
+            "tool_calls": [
+                {
+                    "name": "Search_file",
+                    "args": {
+                        "filename": "",
+                        "searchpath": "D:/AI_play"
+                    },
+                    "id": "kRTjg8f9XVJcUHs5hkmX9lhs0P6ucZ4E",
+                    "type": "tool_call"
+                }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+                "input_tokens": 601,
+                "output_tokens": 61,
+                "total_tokens": 662,
+                "input_token_details": {
+                    "cache_read": 0
+                },
+                "output_token_details": {}
+            }
+        }
+    },
+    {
+        "type": "tool",
+        "data": {
+            "content": "f\ni\nl\ne\n \nn\na\nm\ne\n \ni\ns\n \ne\nm\np\nt\ny",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": null,
+            "id": "lc_4bb8e381-ef5f-4a1b-949f-3a8861540f48",
+            "tool_call_id": "kRTjg8f9XVJcUHs5hkmX9lhs0P6ucZ4E",
+            "artifact": null,
+            "status": "success"
+        }
+    },
+    {
+        "type": "ai",
+        "data": {
+            "content": "I need to search for files with a specific filename. Let me try searching for common file types or patterns in the directory.\n\n",
+            "additional_kwargs": {
+                "refusal": null
+            },
+            "response_metadata": {
+                "token_usage": {
+                    "completion_tokens": 68,
+                    "prompt_tokens": 708,
+                    "total_tokens": 776,
+                    "completion_tokens_details": null,
+                    "prompt_tokens_details": {
+                        "audio_tokens": null,
+                        "cache_write_tokens": null,
+                        "cached_tokens": 661,
+                        "image_tokens": null,
+                        "text_tokens": null
+                    }
+                },
+                "model_provider": "openai",
+                "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
+                "system_fingerprint": "b1-72874f5",
+                "id": "chatcmpl-MUcOYIzzcQCPQAJWmKizmx0CALr9aupT",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a2b5f5-fb9b-72c4-8fdc-b5dfc420c266-0",
+            "tool_calls": [
+                {
+                    "name": "Search_file",
+                    "args": {
+                        "filename": "main",
+                        "searchpath": "D:/AI_play"
+                    },
+                    "id": "C3ROePnkdlbsU8wW754ysW568H3Qv95n",
+                    "type": "tool_call"
+                }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+                "input_tokens": 708,
+                "output_tokens": 68,
+                "total_tokens": 776,
+                "input_token_details": {
+                    "cache_read": 661
+                },
+                "output_token_details": {}
+            }
+        }
+    },
+    {
+        "type": "tool",
+        "data": {
+            "content": "D:\\AI_play\\.git\\logs\\refs\\heads\\main\nD:\\AI_play\\.git\\logs\\refs\\remotes\\origin\\main\nD:\\AI_play\\.git\\refs\\heads\\main\nD:\\AI_play\\.git\\refs\\remotes\\origin\\main\nD:\\AI_play\\.venv\\Lib\\site-packages\\certifi\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\certifi\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\charset_normalizer\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\charset_normalizer\\cli\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\charset_normalizer\\cli\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\charset_normalizer\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\distro\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\distro\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\filetype\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\filetype\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\httpx\\_main.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\httpx\\__pycache__\\_main.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\httpx2\\_main.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\httpx2\\__pycache__\\_main.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\idna\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\idna\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\openai\\types\\beta\\beta_container_network_policy_domain_secret.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\openai\\types\\beta\\beta_container_network_policy_domain_secret_param.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\openai\\types\\beta\\__pycache__\\beta_container_network_policy_domain_secret.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\openai\\types\\beta\\__pycache__\\beta_container_network_policy_domain_secret_param.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\openai\\types\\responses\\container_network_policy_domain_secret.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\openai\\types\\responses\\container_network_policy_domain_secret_param.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\openai\\types\\responses\\__pycache__\\container_network_policy_domain_secret.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\openai\\types\\responses\\__pycache__\\container_network_policy_domain_secret_param.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_internal\\main.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_internal\\cli\\main.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_internal\\cli\\main_parser.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_internal\\cli\\__pycache__\\main.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_internal\\cli\\__pycache__\\main_parser.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_internal\\__pycache__\\main.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\certifi\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\certifi\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\distro\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\distro\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\platformdirs\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\platformdirs\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\pygments\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\pygments\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\rich\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\_vendor\\rich\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pip\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pydantic\\main.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pydantic\\v1\\main.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\pydantic\\v1\\__pycache__\\main.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\pydantic\\__pycache__\\main.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\regex\\_main.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\regex\\__pycache__\\_main.cpython-312.pyc\nD:\\AI_play\\.venv\\Lib\\site-packages\\websockets\\__main__.py\nD:\\AI_play\\.venv\\Lib\\site-packages\\websockets\\__pycache__\\__main__.cpython-312.pyc\nD:\\AI_play\\2_agent_conversation\\main.py\nD:\\AI_play\\2_agent_conversation_love\\main.py\nD:\\AI_play\\file_manager_agent\\main.py\nD:\\AI_play\\file_manager_agent_2\\main.py",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": null,
+            "id": "lc_b3f2c9d8-2686-4c5c-abb8-39539cee779a",
+            "tool_call_id": "C3ROePnkdlbsU8wW754ysW568H3Qv95n",
+            "artifact": null,
+            "status": "success"
+        }
+    },
+    {
+        "type": "ai",
+        "data": {
+            "content": "I found several main files in the D:/AI_play directory. Let me search for more specific files and read the main application files (not the ones in .venv which are virtual environment dependencies).\n\nThe main application files I found are:\n- D:\\AI_play\\2_agent_conversation\\main.py\n- D:\\AI_play\\2_agent_conversation_love\\main.py\n- D:\\AI_play\\file_manager_agent\\main.py\n- D:\\AI_play\\file_manager_agent_2\\main.py\n\nLet me read these main files:\n\n",
+            "additional_kwargs": {
+                "refusal": null
+            },
+            "response_metadata": {
+                "token_usage": {
+                    "completion_tokens": 153,
+                    "prompt_tokens": 2298,
+                    "total_tokens": 2451,
+                    "completion_tokens_details": null,
+                    "prompt_tokens_details": {
+                        "audio_tokens": null,
+                        "cache_write_tokens": null,
+                        "cached_tokens": 775,
+                        "image_tokens": null,
+                        "text_tokens": null
+                    }
+                },
+                "model_provider": "openai",
+                "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
+                "system_fingerprint": "b1-72874f5",
+                "id": "chatcmpl-oHPLCIYO2AkXuIOGToaWknZMf8h4CuoY",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a2b5f6-5f0c-7498-94dd-170b4e6c5e75-0",
+            "tool_calls": [
+                {
+                    "name": "read_file",
+                    "args": {
+                        "filepath": "D:\\AI_play\\2_agent_conversation\\main.py"
+                    },
+                    "id": "a8GYYIOazPs7skYLEMFOzc9aXS0JZXGn",
+                    "type": "tool_call"
+                }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+                "input_tokens": 2298,
+                "output_tokens": 153,
+                "total_tokens": 2451,
+                "input_token_details": {
+                    "cache_read": 775
+                },
+                "output_token_details": {}
+            }
+        }
+    },
+    {
+        "type": "tool",
+        "data": {
+            "content": "from agent_1 import agent_1\nfrom agent_2 import agent_2\n\nhistory = [\n    (\"creator\", \"Hello! Let's start a conversation.\")\n]\n\nMAX_TURNS = 10\n\nfor turn in range(MAX_TURNS):\n\n    response_1 = agent_1(history)\n\n    print(\"\\nAgent 1:\", response_1)\n\n    history.append((\"agent_1\", response_1))\n\n    response_2 = agent_2(history)\n\n    print(\"\\nAgent 2:\", response_2)\n\n    history.append((\"agent_2\", response_2))\n\nprint(\"\\nComplete Conversation:\")\nfor speaker, content in history:\n    print(f\"\\n{speaker}: {content}\")",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": null,
+            "id": "lc_f71363eb-d996-4de0-bdb9-eea68dc74a89",
+            "tool_call_id": "a8GYYIOazPs7skYLEMFOzc9aXS0JZXGn",
+            "artifact": null,
+            "status": "success"
         }
     },
     {
@@ -30,14 +236,14 @@
             },
             "response_metadata": {
                 "token_usage": {
-                    "completion_tokens": 45,
-                    "prompt_tokens": 449,
-                    "total_tokens": 494,
+                    "completion_tokens": 39,
+                    "prompt_tokens": 2623,
+                    "total_tokens": 2662,
                     "completion_tokens_details": null,
                     "prompt_tokens_details": {
                         "audio_tokens": null,
                         "cache_write_tokens": null,
-                        "cached_tokens": 425,
+                        "cached_tokens": 2450,
                         "image_tokens": null,
                         "text_tokens": null
                     }
@@ -45,32 +251,31 @@
                 "model_provider": "openai",
                 "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
                 "system_fingerprint": "b1-72874f5",
-                "id": "chatcmpl-OdfFsDiqxCvXEnh6hTBxhPCN757sKyi2",
+                "id": "chatcmpl-x3JYr8LukfV5jKLiIolMOw4HxByrFK5g",
                 "finish_reason": "tool_calls",
                 "logprobs": null,
                 "normalized_finish_reason": "tool_call"
             },
             "type": "ai",
             "name": null,
-            "id": "lc_run--01a2b5b0-5d4f-76c4-8b59-fb60322933c5-0",
+            "id": "lc_run--01a2b5f7-c4b2-7034-a1ee-e3aa220e9861-0",
             "tool_calls": [
                 {
-                    "name": "Search_file",
+                    "name": "read_file",
                     "args": {
-                        "filename": "pm_scripts",
-                        "searchpath": "C:/Users/hp/Desktop"
+                        "filepath": "D:\\AI_play\\2_agent_conversation_love\\main.py"
                     },
-                    "id": "kScBqmh6QQYKsSvSY5tlmqRk5NoycVXA",
+                    "id": "lbnSgeYbXjumwhG1xYyjfUg5jYVUqfWv",
                     "type": "tool_call"
                 }
             ],
             "invalid_tool_calls": [],
             "usage_metadata": {
-                "input_tokens": 449,
-                "output_tokens": 45,
-                "total_tokens": 494,
+                "input_tokens": 2623,
+                "output_tokens": 39,
+                "total_tokens": 2662,
                 "input_token_details": {
-                    "cache_read": 425
+                    "cache_read": 2450
                 },
                 "output_token_details": {}
             }
@@ -79,13 +284,13 @@
     {
         "type": "tool",
         "data": {
-            "content": "No matching files found.",
+            "content": "from agent_1 import agent_1\nfrom agent_2 import agent_2\n\nhistory = [\n    (\"creator\", \"Hello! first intoduce yourselves and start conversation.\")\n]\n\nMAX_TURNS = 10\n\nfor turn in range(MAX_TURNS):\n    print(turn)\n\n    response_1 = agent_1(history)\n\n    print(\"\\nAgent 1:\", response_1)\n\n    history.append((\"agent_1\", response_1))\n\n    response_2 = agent_2(history)\n\n    print(\"\\nAgent 2:\", response_2)\n\n    history.append((\"agent_2\", response_2))\n\nprint(\"\\nComplete Conversation:\")\nfor speaker, content in history:\n    print(f\"\\n{speaker}: {content}\")\n\nprint(history)",
             "additional_kwargs": {},
             "response_metadata": {},
             "type": "tool",
             "name": null,
-            "id": "lc_9d621984-43ae-4228-b791-c2efacaa660b",
-            "tool_call_id": "kScBqmh6QQYKsSvSY5tlmqRk5NoycVXA",
+            "id": "lc_a2be6ac7-2adb-4353-a814-7b1c857bf318",
+            "tool_call_id": "lbnSgeYbXjumwhG1xYyjfUg5jYVUqfWv",
             "artifact": null,
             "status": "success"
         }
@@ -93,20 +298,20 @@
     {
         "type": "ai",
         "data": {
-            "content": "I searched for the `pm_scripts` folder in `C:/Users/hp/Desktop`, but no matching files or folders were found. It's possible that:\n\n1. The folder doesn't exist in that location\n2. It might be named differently\n3. It could be in a different directory\n\nWould you like me to search in a different location or help you find it elsewhere?",
+            "content": "",
             "additional_kwargs": {
                 "refusal": null
             },
             "response_metadata": {
                 "token_usage": {
-                    "completion_tokens": 80,
-                    "prompt_tokens": 516,
-                    "total_tokens": 596,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 2846,
+                    "total_tokens": 2882,
                     "completion_tokens_details": null,
                     "prompt_tokens_details": {
                         "audio_tokens": null,
                         "cache_write_tokens": null,
-                        "cached_tokens": 493,
+                        "cached_tokens": 2661,
                         "image_tokens": null,
                         "text_tokens": null
                     }
@@ -114,81 +319,48 @@
                 "model_provider": "openai",
                 "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
                 "system_fingerprint": "b1-72874f5",
-                "id": "chatcmpl-Mm9CZnoLFbgSH0fIykq3UGWG4mcQLquZ",
-                "finish_reason": "stop",
+                "id": "chatcmpl-N1cULXUc2U9iqHuPmY3sXnTEdQhAw4If",
+                "finish_reason": "tool_calls",
                 "logprobs": null,
-                "normalized_finish_reason": "stop"
+                "normalized_finish_reason": "tool_call"
             },
             "type": "ai",
             "name": null,
-            "id": "lc_run--01a2b5b0-c4b6-7677-922e-bd98d85c10b5-0",
-            "tool_calls": [],
+            "id": "lc_run--01a2b5f8-0c0f-776b-bd92-6f895a319792-0",
+            "tool_calls": [
+                {
+                    "name": "read_file",
+                    "args": {
+                        "filepath": "D:\\AI_play\\file_manager_agent\\main.py"
+                    },
+                    "id": "yy5xUaXFlPxnhkMmq7tY5MoWYBLKcKUd",
+                    "type": "tool_call"
+                }
+            ],
             "invalid_tool_calls": [],
             "usage_metadata": {
-                "input_tokens": 516,
-                "output_tokens": 80,
-                "total_tokens": 596,
+                "input_tokens": 2846,
+                "output_tokens": 36,
+                "total_tokens": 2882,
                 "input_token_details": {
-                    "cache_read": 493
+                    "cache_read": 2661
                 },
                 "output_token_details": {}
             }
         }
     },
     {
-        "type": "human",
+        "type": "tool",
         "data": {
-            "content": "i thin you dont have tools related to search folder am i right",
+            "content": "import os\nfrom langchain_core.tools import tool\nfrom langchain_core.messages import HumanMessage, SystemMessage, ToolMessage\nfrom langchain_openai import ChatOpenAI\nfrom read_only_tools.find_file_or_app import find_file\nBASE_DIR = os.path.dirname(os.path.abspath(__file__))\n\nSYSTEM_PROMPT = \"\"\"\nYou are a helpful AI assistant with access to read-only filesystem tools.\n\nRULES:\n1. You can search for files using find_file.\n2. Never claim that you found a file unless the tool confirms it.\n3. Use tools when the user asks you to locate files.\n4. Never modify, create, or delete files.\n5. If a file cannot be found, clearly tell the user.\n6. Do not invent file paths.\n\"\"\"\n\nllm = ChatOpenAI(\n    model=\"hf.co/unsloth/Qwen3.5-9B-GGUF:UD-Q4_K_XL\",\n    base_url=\"http://localhost:12434/engines/llama.cpp/v1\",\n    api_key=\"docker\",\n    extra_body={\n        \"chat_template_kwargs\": {\n            \"enable_thinking\": False\n        }\n    },\n    streaming=False,\n    temperature=0.3,\n)\n\n\n@tool\n\ndef search_file(\n    filename: str,\n    searchpath: str =\"\"\n):\n    \"\"\"\n    Search for files by full or partial filename.\n\n    Args:\n        filename: Full or partial filename.\n        extension: Optional extension such as .py, .json, .txt.\n        search_path: Directory to search. Defaults to the project directory.\n\n    This is a read-only tool.\n    \"\"\"\n    if not searchpath:\n        searchpath = BASE_DIR\n    results = find_file(\n        file_name=filename,\n        search_path=searchpath\n    )\n    if not results:\n        return \"No matching files found.\"\n\n    return \"\\n\".join(results)\n\ntools = [search_file]\n\nllm_with_tools = llm.bind_tools(tools)\n\ntool_map = {\n    tool.name: tool\n    for tool in tools\n}\n\ndef agent (user_input : str) -> str:\n    messages = [\n        SystemMessage(content=SYSTEM_PROMPT),\n        HumanMessage(content=user_input)\n    ]\n\n    Max_iter = 5\n    for _ in range(Max_iter):\n\n        response = llm_with_tools.invoke(messages)\n        messages.append(response)\n        \n\n        if not response.tool_calls:\n            return response.content\n\n        for tool_call in response.tool_calls:\n            tool_name = tool_call[\"name\"]\n            tool_args = tool_call[\"args\"]\n            tool_id = tool_call[\"id\"]\n\n            if tool_name not in tool_map:\n                result = \"Error: Unknown tool.\"\n            else:\n                try:\n                    result = tool_map[tool_name].invoke(tool_args)\n                except Exception as e:\n                    result = f\"Tool execution error: {str(e)}\"\n\n            messages.append(\n                ToolMessage(\n                    content=str(result),\n                    tool_call_id=tool_id\n                )\n            )\n\n    return \"Maximum tool-call iterations reached.\"\n\n\n# ==========================================\n# MAIN LOOP\n# ==========================================\n\nif __name__ == \"__main__\":\n\n\n    print(\"AI Agent Started\")\n    print(\"Type 'exit' to quit.\\n\")\n\n    while True:\n\n        user_input = input(\"You: \").strip()\n\n        if user_input.lower() in [\"exit\", \"quit\"]:\n            print(\"Agent: Goodbye!\")\n            break\n\n        if not user_input:\n            continue\n\n        try:\n            response = agent(user_input)\n            print(f\"\\nAgent: {response}\\n\")\n\n        except Exception as e:\n            print(f\"\\nError: {e}\\n\")\n",
             "additional_kwargs": {},
             "response_metadata": {},
-            "type": "human",
+            "type": "tool",
             "name": null,
-            "id": "lc_232c239a-0074-47f5-b060-0862596be11b"
-        }
-    },
-    {
-        "type": "ai",
-        "data": {
-            "content": "You're partially right. I do have a file search tool (`Search_file`), but it has some limitations:\n\n1. It searches by **filename** (full or partial), not by folder structure\n2. It doesn't specifically search for folders - it looks for files matching the name pattern\n3. The tool description says it's \"read-only\" and searches for files\n\nSo while I can search for files by name, I cannot:\n- List directory contents\n- Search specifically for folders\n- Browse the filesystem structure\n- Show me what's in a directory\n\nThis is why I couldn't find the `pm_scripts` folder - my tool is designed to find files by name, not to explore folder structures or list directory contents.\n\nIf you know the exact filename of a file inside that folder, I could search for that file instead. Otherwise, you might need to use your operating system's file explorer or a different tool to browse folders.",
-            "additional_kwargs": {
-                "refusal": null
-            },
-            "response_metadata": {
-                "token_usage": {
-                    "completion_tokens": 196,
-                    "prompt_tokens": 614,
-                    "total_tokens": 810,
-                    "completion_tokens_details": null,
-                    "prompt_tokens_details": {
-                        "audio_tokens": null,
-                        "cache_write_tokens": null,
-                        "cached_tokens": 425,
-                        "image_tokens": null,
-                        "text_tokens": null
-                    }
-                },
-                "model_provider": "openai",
-                "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
-                "system_fingerprint": "b1-72874f5",
-                "id": "chatcmpl-8NbQofsjoNewL2fGFEvPIyvaPsm3qig0",
-                "finish_reason": "stop",
-                "logprobs": null,
-                "normalized_finish_reason": "stop"
-            },
-            "type": "ai",
-            "name": null,
-            "id": "lc_run--01a2b5b1-c3fc-779d-9b92-fbd7c7c7391c-0",
-            "tool_calls": [],
-            "invalid_tool_calls": [],
-            "usage_metadata": {
-                "input_tokens": 614,
-                "output_tokens": 196,
-                "total_tokens": 810,
-                "input_token_details": {
-                    "cache_read": 425
-                },
-                "output_token_details": {}
-            }
+            "id": "lc_a8fa40c6-11b8-40d5-8388-f0d7857f58a1",
+            "tool_call_id": "yy5xUaXFlPxnhkMmq7tY5MoWYBLKcKUd",
+            "artifact": null,
+            "status": "success"
         }
     }
 ]
