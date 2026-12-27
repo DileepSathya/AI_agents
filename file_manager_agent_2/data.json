@@ -1,0 +1,194 @@
+[
+    {
+        "type": "system",
+        "data": {
+            "content": "\nYou are a helpful AI assistant with access to read-only filesystem tools.\n\nRULES:\n1. You can search for files using find_file.\n2. Never claim that you found a file unless the tool confirms it.\n3. Use tools when the user asks you to locate files.\n4. Never modify, create, or delete files.\n5. If a file cannot be found, clearly tell the user.\n6. Do not invent file paths.\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "system",
+            "name": null,
+            "id": "lc_aeccc143-17e2-4fe0-8bec-7c02d0d754a3"
+        }
+    },
+    {
+        "type": "human",
+        "data": {
+            "content": "try finding pm_scripts folder in C:/Users/hp/Desktop",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "lc_7edfab9f-a9d9-418d-a60a-3bb87cd22ebd"
+        }
+    },
+    {
+        "type": "ai",
+        "data": {
+            "content": "",
+            "additional_kwargs": {
+                "refusal": null
+            },
+            "response_metadata": {
+                "token_usage": {
+                    "completion_tokens": 45,
+                    "prompt_tokens": 449,
+                    "total_tokens": 494,
+                    "completion_tokens_details": null,
+                    "prompt_tokens_details": {
+                        "audio_tokens": null,
+                        "cache_write_tokens": null,
+                        "cached_tokens": 425,
+                        "image_tokens": null,
+                        "text_tokens": null
+                    }
+                },
+                "model_provider": "openai",
+                "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
+                "system_fingerprint": "b1-72874f5",
+                "id": "chatcmpl-OdfFsDiqxCvXEnh6hTBxhPCN757sKyi2",
+                "finish_reason": "tool_calls",
+                "logprobs": null,
+                "normalized_finish_reason": "tool_call"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a2b5b0-5d4f-76c4-8b59-fb60322933c5-0",
+            "tool_calls": [
+                {
+                    "name": "Search_file",
+                    "args": {
+                        "filename": "pm_scripts",
+                        "searchpath": "C:/Users/hp/Desktop"
+                    },
+                    "id": "kScBqmh6QQYKsSvSY5tlmqRk5NoycVXA",
+                    "type": "tool_call"
+                }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+                "input_tokens": 449,
+                "output_tokens": 45,
+                "total_tokens": 494,
+                "input_token_details": {
+                    "cache_read": 425
+                },
+                "output_token_details": {}
+            }
+        }
+    },
+    {
+        "type": "tool",
+        "data": {
+            "content": "No matching files found.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": null,
+            "id": "lc_9d621984-43ae-4228-b791-c2efacaa660b",
+            "tool_call_id": "kScBqmh6QQYKsSvSY5tlmqRk5NoycVXA",
+            "artifact": null,
+            "status": "success"
+        }
+    },
+    {
+        "type": "ai",
+        "data": {
+            "content": "I searched for the `pm_scripts` folder in `C:/Users/hp/Desktop`, but no matching files or folders were found. It's possible that:\n\n1. The folder doesn't exist in that location\n2. It might be named differently\n3. It could be in a different directory\n\nWould you like me to search in a different location or help you find it elsewhere?",
+            "additional_kwargs": {
+                "refusal": null
+            },
+            "response_metadata": {
+                "token_usage": {
+                    "completion_tokens": 80,
+                    "prompt_tokens": 516,
+                    "total_tokens": 596,
+                    "completion_tokens_details": null,
+                    "prompt_tokens_details": {
+                        "audio_tokens": null,
+                        "cache_write_tokens": null,
+                        "cached_tokens": 493,
+                        "image_tokens": null,
+                        "text_tokens": null
+                    }
+                },
+                "model_provider": "openai",
+                "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
+                "system_fingerprint": "b1-72874f5",
+                "id": "chatcmpl-Mm9CZnoLFbgSH0fIykq3UGWG4mcQLquZ",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a2b5b0-c4b6-7677-922e-bd98d85c10b5-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+                "input_tokens": 516,
+                "output_tokens": 80,
+                "total_tokens": 596,
+                "input_token_details": {
+                    "cache_read": 493
+                },
+                "output_token_details": {}
+            }
+        }
+    },
+    {
+        "type": "human",
+        "data": {
+            "content": "i thin you dont have tools related to search folder am i right",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "lc_232c239a-0074-47f5-b060-0862596be11b"
+        }
+    },
+    {
+        "type": "ai",
+        "data": {
+            "content": "You're partially right. I do have a file search tool (`Search_file`), but it has some limitations:\n\n1. It searches by **filename** (full or partial), not by folder structure\n2. It doesn't specifically search for folders - it looks for files matching the name pattern\n3. The tool description says it's \"read-only\" and searches for files\n\nSo while I can search for files by name, I cannot:\n- List directory contents\n- Search specifically for folders\n- Browse the filesystem structure\n- Show me what's in a directory\n\nThis is why I couldn't find the `pm_scripts` folder - my tool is designed to find files by name, not to explore folder structures or list directory contents.\n\nIf you know the exact filename of a file inside that folder, I could search for that file instead. Otherwise, you might need to use your operating system's file explorer or a different tool to browse folders.",
+            "additional_kwargs": {
+                "refusal": null
+            },
+            "response_metadata": {
+                "token_usage": {
+                    "completion_tokens": 196,
+                    "prompt_tokens": 614,
+                    "total_tokens": 810,
+                    "completion_tokens_details": null,
+                    "prompt_tokens_details": {
+                        "audio_tokens": null,
+                        "cache_write_tokens": null,
+                        "cached_tokens": 425,
+                        "image_tokens": null,
+                        "text_tokens": null
+                    }
+                },
+                "model_provider": "openai",
+                "model_name": "C:\\Users\\hp\\.docker\\models\\bundles\\sha256\\b2c2b4ebc2556712dc989a2ad2b4b53762fee1b73851d041460ac72fb143ff2d\\model\\model.gguf",
+                "system_fingerprint": "b1-72874f5",
+                "id": "chatcmpl-8NbQofsjoNewL2fGFEvPIyvaPsm3qig0",
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a2b5b1-c3fc-779d-9b92-fbd7c7c7391c-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+                "input_tokens": 614,
+                "output_tokens": 196,
+                "total_tokens": 810,
+                "input_token_details": {
+                    "cache_read": 425
+                },
+                "output_token_details": {}
+            }
+        }
+    }
+]
