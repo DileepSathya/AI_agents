@@ -4,3 +4,6 @@ How I solved it -
 		I used the a part of Internal SSD storage as Virtual memory which acts as a buffer ram a file swap space so the app wont crash immediately.
 		2. need to implement I used summarization technique
 		
+
+2. the qwen models are eating gpu as a result display flickering are coming
+3. when used gemini models the response is bit low and they are deleting and recreating the files if i ask them to create a file which already existed

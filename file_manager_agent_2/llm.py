@@ -22,9 +22,11 @@ llm_qwen = ChatOpenAI(
 )
 
 llm_gemini= ChatGoogleGenerativeAI(
-    model="gemini-3.5-flash",  
+    model="gemini-3.1-flash-lite",  
     api_key=api_key,
     streaming=True,     # Replaces streaming=False
-    thinking_budget = 0,
-    thinking_level = "minimal"
+    timeout=300,
+    max_retries = 2
+#    thinking_budget = 0,
+#    thinking_level = "minimal"
 )
